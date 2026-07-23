@@ -37,10 +37,33 @@ h2 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.04em; }
 .profile-grid strong, .profile-grid span { display: block; }
 .profile-grid strong { color: var(--blue-700); font-size: 1.25rem; }
 .profile-grid span, .game-placeholder small { color: var(--muted); }
+.project-list { display: grid; gap: 1rem; }
+.project-card { background: var(--white); border: 1px solid var(--line); border-radius: 1.25rem; display: grid; gap: 1rem; grid-template-columns: 1fr 2fr auto; padding: 1.5rem; }
+.project-card h3 { color: var(--blue-950); font-size: 1.4rem; margin: .25rem 0 0; }
+.project-card p { color: var(--muted); margin: 0; }
+.project-number { color: var(--blue-700); font-size: .8rem; font-weight: 800; letter-spacing: .12em; }
+.tag { align-self: center; background: var(--blue-100); border-radius: 999px; color: var(--blue-700); font-size: .8rem; padding: .35rem .7rem; white-space: nowrap; }
 .games-section { background: var(--blue-100); border-radius: 2rem; }
-.game-placeholder { align-items: center; display: flex; gap: 1rem; margin-top: 2rem; }
-.game-placeholder p { margin: 0; }
-.game-dot { background: var(--blue-700); border-radius: 50%; display: block; flex: 0 0 1rem; height: 1rem; }
+.game-layout { align-items: start; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.4fr) minmax(12rem, .6fr); margin-top: 2rem; }
+.game-board-wrap { position: relative; }
+#game-board { background: var(--blue-950); border: .6rem solid var(--white); border-radius: 1.25rem; box-shadow: 0 1rem 2.5rem #123d8426; display: block; image-rendering: pixelated; height: auto; max-width: 100%; width: min(100%, 34rem); }
+.game-status { color: var(--muted); font-size: .9rem; margin-top: .75rem; }
+.game-panel { display: grid; gap: 1.2rem; }
+.score-row { display: flex; justify-content: space-between; }
+.score-row span { color: var(--muted); font-size: .85rem; }
+.score-row strong { color: var(--blue-950); display: block; font-size: 1.6rem; }
+.game-actions { display: grid; gap: .6rem; }
+.game-button, .control-button { background: var(--white); border: 1px solid var(--line); border-radius: .75rem; color: var(--blue-950); cursor: pointer; font: inherit; min-height: 2.75rem; padding: .6rem 1rem; }
+.game-button:hover, .control-button:hover { border-color: var(--blue-700); }
+.game-button.primary { background: var(--blue-700); border-color: var(--blue-700); color: var(--white); }
+.game-button:focus-visible, .control-button:focus-visible { outline: 3px solid #90b4ff; outline-offset: 3px; }
+.control-pad { display: grid; gap: .4rem; grid-template-columns: repeat(3, 1fr); justify-items: center; }
+.control-button { aspect-ratio: 1; padding: 0; width: 100%; }
+.control-button.up { grid-column: 2; }
+.control-button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.control-button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.control-button:nth-child(4) { grid-column: 3; grid-row: 2; }
+.game-panel small { color: var(--muted); }
 .contact a { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 700; }
 footer { color: var(--muted); display: flex; justify-content: space-between; margin: 0 auto; max-width: 1120px; padding: 2rem 1.5rem; }
 @media (max-width: 640px) {
@@ -49,7 +72,9 @@ footer { color: var(--muted); display: flex; justify-content: space-between; mar
   .hero { min-height: auto; padding-top: 5rem; }
   .hero, .section { padding-bottom: 3.5rem; padding-top: 3.5rem; }
   .profile-grid { grid-template-columns: 1fr; }
-  .game-placeholder { align-items: flex-start; flex-direction: column; }
+  .project-card { grid-template-columns: 1fr; }
+  .tag { justify-self: start; }
+  .game-layout { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

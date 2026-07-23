@@ -1,0 +1,55 @@
+:root {
+  --blue-950: #0b1d3a;
+  --blue-700: #155eef;
+  --blue-100: #e8f0ff;
+  --ink: #172033;
+  --muted: #667085;
+  --paper: #f8faff;
+  --white: #ffffff;
+  --line: #d9e2f2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; line-height: 1.6; }
+a { color: inherit; }
+.site-header { align-items: center; display: flex; justify-content: space-between; margin: 0 auto; max-width: 1120px; padding: 1.25rem 1.5rem; }
+.brand { color: var(--blue-950); font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+.brand span, .eyebrow, .contact a { color: var(--blue-700); }
+nav { display: flex; gap: 1.25rem; }
+nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+nav a:hover, nav a:focus-visible { color: var(--blue-700); }
+.hero, .section { margin: 0 auto; max-width: 1120px; padding: 5rem 1.5rem; }
+.hero { min-height: 70vh; padding-top: 8rem; }
+.eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .16em; margin: 0 0 1rem; }
+h1, h2 { color: var(--blue-950); line-height: 1.12; margin: 0 0 1.25rem; }
+h1 { font-size: clamp(3rem, 8vw, 6.6rem); letter-spacing: -.06em; }
+h1 span { color: var(--blue-700); }
+h2 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.04em; }
+.intro { color: var(--muted); max-width: 42rem; }
+.button { background: var(--blue-700); border-radius: 999px; color: var(--white); display: inline-flex; gap: .75rem; margin-top: 1.5rem; padding: .75rem 1.2rem; text-decoration: none; }
+.button:focus-visible, nav a:focus-visible, .contact a:focus-visible { outline: 3px solid #90b4ff; outline-offset: 4px; }
+.profile-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
+.profile-grid article, .game-placeholder { background: var(--white); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.5rem; }
+.profile-grid strong, .profile-grid span { display: block; }
+.profile-grid strong { color: var(--blue-700); font-size: 1.25rem; }
+.profile-grid span, .game-placeholder small { color: var(--muted); }
+.games-section { background: var(--blue-100); border-radius: 2rem; }
+.game-placeholder { align-items: center; display: flex; gap: 1rem; margin-top: 2rem; }
+.game-placeholder p { margin: 0; }
+.game-dot { background: var(--blue-700); border-radius: 50%; display: block; flex: 0 0 1rem; height: 1rem; }
+.contact a { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 700; }
+footer { color: var(--muted); display: flex; justify-content: space-between; margin: 0 auto; max-width: 1120px; padding: 2rem 1.5rem; }
+@media (max-width: 640px) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: .75rem; }
+  nav { flex-wrap: wrap; gap: .75rem 1rem; }
+  .hero { min-height: auto; padding-top: 5rem; }
+  .hero, .section { padding-bottom: 3.5rem; padding-top: 3.5rem; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .game-placeholder { align-items: flex-start; flex-direction: column; }
+  footer { flex-direction: column; gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

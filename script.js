@@ -8,7 +8,8 @@ if (year) year.textContent = new Date().getFullYear();
 const board = document.querySelector("#game-board");
 const ctx = board ? board.getContext("2d") : null;
 const BOARD_SIZE = 100;
-const TICK_MS = 120;
+const TICK_MS = 70;
+const ENEMY_TURN_CHANCE = 0.45;
 const ENEMY_COUNT = 4;
 const ENEMY_BLAST_MS = 6000;
 const RESPAWN_DELAY_MS = 2000;
@@ -85,7 +86,7 @@ function spawnEnemies() {
 }
 function moveEnemies() {
   enemies.forEach((enemy) => {
-    if (Math.random() < 0.25) enemy.direction = directions[directionNames[Math.floor(Math.random() * directionNames.length)]];
+    if (Math.random() < ENEMY_TURN_CHANCE) enemy.direction = directions[directionNames[Math.floor(Math.random() * directionNames.length)]];
     const next = { x: enemy.x + enemy.direction.x, y: enemy.y + enemy.direction.y };
     if (next.x < 1 || next.x >= BOARD_SIZE - 1 || next.y < 1 || next.y >= BOARD_SIZE - 1) {
       enemy.direction = directions[directionNames[Math.floor(Math.random() * directionNames.length)]];
@@ -99,7 +100,7 @@ function step() {
   const next = { x: head.x + direction.x, y: head.y + direction.y };
   const wallHit = next.x < 0 || next.x >= BOARD_SIZE || next.y < 0 || next.y >= BOARD_SIZE;
   const bodyHit = snake.some((part) => part.x === next.x && part.y === next.y);
-  if (wallHit || bodyHit) return endGame("게임 오버 · 벽 또는 몸에 부딪혔습니다.");
+  if (wallHit || bodyHit) return endGame("Game over · you hit a wall or yourself.");
   snake.unshift(next);
   if (next.x === food.x && next.y === food.y) {
     score += 1;
@@ -107,30 +108,30 @@ function step() {
     food = randomCell(); updateScore();
   } else { snake.pop(); }
   moveEnemies();
-  if (enemiesHit(next)) return endGame("게임 오버 · 적과 부딪혔습니다.");
+  if (enemiesHit(next)) return endGame("Game over · you hit an enemy.");
   draw();
 }
 function startGame() {
   if (gameState === "running" || gameState === "waiting") return;
   clearGameTimers(); resetSnake(); gameState = "running"; spawnEnemies();
-  setStatus("플레이 중 · 적을 피하고 음식을 먹으세요."); timer = setInterval(step, TICK_MS);
+  setStatus("Playing · avoid the enemies and collect food."); timer = setInterval(step, TICK_MS);
 }
 function togglePause() {
-  if (gameState === "running") { gameState = "paused"; clearInterval(timer); timer = null; setStatus("일시정지됨"); }
-  else if (gameState === "paused") { gameState = "running"; timer = setInterval(step, TICK_MS); setStatus("플레이 중"); }
+  if (gameState === "running") { gameState = "paused"; clearInterval(timer); timer = null; setStatus("Paused"); }
+  else if (gameState === "paused") { gameState = "running"; timer = setInterval(step, TICK_MS); setStatus("Playing"); }
 }
 function restartGame() {
   clearGameTimers(); gameState = "waiting"; resetSnake(); enemies = []; draw();
-  setStatus("재시작 · 2초 뒤 적이 생성됩니다.");
+  setStatus("Restarting · enemies spawn in 2 seconds.");
   respawnTimer = setTimeout(() => {
     if (gameState !== "waiting") return;
-    gameState = "running"; spawnEnemies(); setStatus("플레이 중 · 적을 피하고 음식을 먹으세요."); timer = setInterval(step, TICK_MS);
+    gameState = "running"; spawnEnemies(); setStatus("Playing · avoid the enemies and collect food."); timer = setInterval(step, TICK_MS);
   }, RESPAWN_DELAY_MS);
 }
 function explodeEnemies() {
   if (gameState !== "running") return;
   clearInterval(timer); timer = null; enemies.forEach((enemy) => { enemy.exploding = true; }); draw();
-  gameState = "gameover"; setStatus("적 4개가 동시에 폭발했습니다 · 게임 오버");
+  gameState = "gameover"; setStatus("All four enemies exploded at once · Game over");
   explosionTimer = setTimeout(() => { enemies = []; draw(); }, 450);
 }
 function endGame(message) { clearGameTimers(); gameState = "gameover"; setStatus(message); draw(); }

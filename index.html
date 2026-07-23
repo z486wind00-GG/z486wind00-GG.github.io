@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="송우택의 S/W Engineer 프로필과 게임 공간">
-  <title>송우택 | S/W Engineer</title>
+  <meta name="description" content="WOOTAEK SONG's professional profile and game space">
+  <title>WOOTAEK SONG | S/W Engineer</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="홈으로 이동">SW<span>.</span></a>
-    <nav aria-label="주요 메뉴">
+    <a class="brand" href="#home" aria-label="Go to home">SW<span>.</span></a>
+    <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
@@ -22,29 +22,41 @@
 
   <main id="home">
     <section class="hero" id="about" aria-labelledby="intro-title">
-      <p class="eyebrow">S/W ENGINEER · CL4</p>
-      <h1 id="intro-title">안녕하세요,<br><span>송우택</span>입니다.</h1>
-      <p class="intro">삼성전자에서 21년간 System S/W를 개발해 온 엔지니어입니다. Gear VR 프로젝트를 비롯해 기술과 사람을 연결하는 일을 좋아합니다.</p>
-      <a class="button" href="#games">Games 살펴보기 <span aria-hidden="true">↓</span></a>
+      <p class="eyebrow">S/W ENGINEER</p>
+      <h1 id="intro-title">Hello,<br><span>WOOTAEK SONG</span>.</h1>
+      <p class="intro">A software engineer with 21 years at Samsung Electronics, focused on System S/W and the Gear VR project. I enjoy connecting technology with people.</p>
+      <a class="button" href="#games">Explore Games <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
       <p class="eyebrow">PROFILE</p>
-      <h2 id="experience-title">경험과 관심사</h2>
+      <h2 id="experience-title">Experience &amp; Interests</h2>
       <div class="profile-grid">
-        <article><strong>21년</strong><span>삼성전자 근속</span></article>
-        <article><strong>System S/W</strong><span>주요 전문 분야</span></article>
-        <article><strong>Gear VR</strong><span>주요 프로젝트</span></article>
+        <article>
+          <img class="profile-image logo-image" src="assets/samsung-electronics-logo.svg" alt="Samsung Electronics logo" loading="lazy">
+          <strong>21 years</strong><span>Samsung Electronics tenure</span>
+          <a class="source-credit" href="https://commons.wikimedia.org/wiki/File:Samsung_Electronics_logo_(english).svg" target="_blank" rel="noreferrer">Source: Wikimedia Commons · public-domain text logo; trademark rights may apply.</a>
+        </article>
+        <article>
+          <img class="profile-image" src="assets/programming-code.jpg" alt="Source code on a computer screen" loading="lazy">
+          <strong>System S/W</strong><span>Primary field</span>
+          <a class="source-credit" href="https://commons.wikimedia.org/wiki/File:Programming.jpg" target="_blank" rel="noreferrer">Photo: Lorenzo Cafaro · Wikimedia Commons · CC0.</a>
+        </article>
+        <article>
+          <img class="profile-image" src="assets/samsung-gear-vr.jpg" alt="Samsung Gear VR headset" loading="lazy">
+          <strong>Gear VR</strong><span>Featured project</span>
+          <a class="source-credit" href="https://commons.wikimedia.org/wiki/File:Samsung_Gear_VR.jpg" target="_blank" rel="noreferrer">Photo: Pesto Verde · Wikimedia Commons · CC BY 2.0.</a>
+        </article>
       </div>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
       <p class="eyebrow">PROJECTS</p>
-      <h2 id="projects-title">만들어 온 것들</h2>
+      <h2 id="projects-title">Selected Work</h2>
       <div class="project-list">
         <article class="project-card">
           <div><span class="project-number">01</span><h3>Gear VR</h3></div>
-          <p>System S/W 영역에서 쌓아 온 경험을 바탕으로 한 대표 프로젝트입니다.</p>
+          <p>A featured project shaped by years of experience in System S/W.</p>
           <span class="tag">System S/W</span>
         </article>
       </div>
@@ -52,33 +64,33 @@
 
     <section class="section games-section" id="games" aria-labelledby="games-title">
       <p class="eyebrow">GAMES</p>
-      <h2 id="games-title">잠시 쉬어가는 게임 공간</h2>
+      <h2 id="games-title">A Space to Play</h2>
       <div class="game-layout">
         <div class="game-board-wrap">
-          <canvas id="game-board" width="100" height="100" aria-label="지렁이 게임 보드"></canvas>
-          <div class="game-status" id="game-status" role="status" aria-live="polite">시작 버튼을 눌러 플레이하세요.</div>
+          <canvas id="game-board" width="100" height="100" aria-label="Worm game board"></canvas>
+          <div class="game-status" id="game-status" role="status" aria-live="polite">Press Start to play.</div>
         </div>
         <div class="game-panel">
-          <div class="score-row"><span>점수 <strong id="score">0</strong></span><span>최고 <strong id="best-score">0</strong></span></div>
+          <div class="score-row"><span>Score <strong id="score">0</strong></span><span>Best <strong id="best-score">0</strong></span></div>
           <div class="game-actions">
-            <button class="game-button primary" id="start-game" type="button">시작</button>
-            <button class="game-button" id="pause-game" type="button">일시정지</button>
-            <button class="game-button" id="restart-game" type="button">재시작</button>
+            <button class="game-button primary" id="start-game" type="button">Start</button>
+            <button class="game-button" id="pause-game" type="button">Pause</button>
+            <button class="game-button" id="restart-game" type="button">Restart</button>
           </div>
-          <div class="control-pad" aria-label="모바일 방향 조작">
-            <button class="control-button up" type="button" data-direction="up" aria-label="위로 이동">↑</button>
-            <button class="control-button" type="button" data-direction="left" aria-label="왼쪽으로 이동">←</button>
-            <button class="control-button" type="button" data-direction="down" aria-label="아래로 이동">↓</button>
-            <button class="control-button" type="button" data-direction="right" aria-label="오른쪽으로 이동">→</button>
+          <div class="control-pad" aria-label="Mobile direction controls">
+            <button class="control-button up" type="button" data-direction="up" aria-label="Move up">↑</button>
+            <button class="control-button" type="button" data-direction="left" aria-label="Move left">←</button>
+            <button class="control-button" type="button" data-direction="down" aria-label="Move down">↓</button>
+            <button class="control-button" type="button" data-direction="right" aria-label="Move right">→</button>
           </div>
-          <small>방향키 또는 WASD · 화면 버튼으로 조작</small>
+          <small>Extreme difficulty · Arrow keys or WASD · Mobile buttons</small>
         </div>
       </div>
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <p class="eyebrow">CONTACT</p>
-      <h2 id="contact-title">이야기를 나눠요.</h2>
+      <h2 id="contact-title">Let&apos;s connect.</h2>
       <a href="mailto:z486wind00@gmail.com">z486wind00@gmail.com</a>
     </section>
   </main>
